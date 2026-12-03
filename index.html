@@ -30,12 +30,16 @@ body {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .wrap {
-  max-width: 1040px;
+  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
+  padding: 24px;
 }
 
 .top-bar {
@@ -43,51 +47,53 @@ body {
   height: 5px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent) 0 65%, var(--gold) 65% 100%);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .kicker {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 h1 {
-  margin: 0 0 10px;
-  font-size: 32px;
+  margin: 0 0 6px;
+  font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
 .lead {
-  margin: 0 0 36px;
-  font-size: 16px;
-  line-height: 1.5;
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--muted);
-  max-width: 620px;
+  max-width: 680px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .tile {
+  aspect-ratio: 1 / 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 24px;
+  padding: 20px;
   text-decoration: none;
   color: inherit;
   box-shadow: var(--shadow);
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden;
 }
 
 .tile:hover,
@@ -99,14 +105,14 @@ h1 {
 }
 
 .icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: var(--accent-soft);
   color: var(--accent);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .tile.secondary .icon-box {
@@ -116,47 +122,63 @@ h1 {
 
 .badge {
   display: inline-block;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .tile h2 {
-  margin: 0 0 10px;
-  font-size: 19px;
-  line-height: 1.3;
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.25;
 }
 
 .tile p {
-  margin: 0 0 22px;
-  font-size: 14px;
-  line-height: 1.55;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
 .action {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: 12px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
+  body {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
   .grid {
     grid-template-columns: 1fr;
   }
 
+  .tile {
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+
   .wrap {
-    padding: 32px 18px 48px;
+    padding: 20px 16px 32px;
   }
 
   h1 {
-    font-size: 27px;
+    font-size: 24px;
   }
 }
 </style>
@@ -172,6 +194,70 @@ h1 {
       <a class="tile" href="etiquette-identification.html">
         <div>
           <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <span class="badge">Étiquettes 4 × 6 po</span>
+          <h2>Outil d'impression – Étiquette d'identification</h2>
+          <p>Impression d'étiquettes d'identification pour pièces unitaires et paquets.</p>
+        </div>
+        <span class="action">Ouvrir l'outil →</span>
+      </a>
+
+      <a class="tile secondary" href="retaille-boxmat.html">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <span class="badge">Étiquettes 4 × 6 po</span>
+          <h2>Retaille Boxmat</h2>
+          <p>Impression d'étiquettes de dimensions et grille de suivi de consommation pour retailles.</p>
+        </div>
+        <span class="action">Ouvrir l'outil →</span>
+      </a>
+
+      <a class="tile secondary" href="Optimisateur-de-boites.html">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+              <path d="m12 12 8-4.5"></path>
+              <path d="M12 12v9"></path>
+              <path d="m12 12-8-4.5"></path>
+            </svg>
+          </div>
+          <span class="badge">Visualisation 3D</span>
+          <h2>Optimisateur de Boîtes/Palettes</h2>
+          <p>Recherche de boîte optimale, planification de palettisation en 3D et gestion de la base de données.</p>
+        </div>
+        <span class="action">Ouvrir l'outil →</span>
+      </a>
+
+      <a class="tile" href="https://dpdhl.sharepoint.com/:l:/t/SJSR-Valeur_Rajoute/JADRbsvoYu7_Q4TBGNYf7oagAZWcFETKgcLXLAvHLJw_65s?nav=MTU5Nzg0Y2ItNDUxMC00YzQ2LWI0NDYtMTdmMGE1YzNhZTQw" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <span class="badge">SharePoint</span>
+          <h2>Formulaire OSD</h2>
+          <p>Accès direct au formulaire de déclaration OSD sur SharePoint.</p>
+        </div>
+        <span class="action">Ouvrir le formulaire ↗</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 7]
