@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DHL 3D Logistics Suite</title>
+    <title>3D Logistics Suite</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -11,11 +11,11 @@
             theme: {
                 extend: {
                     colors: {
-                        'dhl-yellow': '#FFCC00',
-                        'dhl-red': '#D40511',
-                        'dhl-dark': '#222222',
-                        'dhl-bg': '#121212',
-                        'dhl-panel': '#1A1A1A'
+                        'brand-yellow': '#FFCC00',
+                        'brand-red': '#D40511',
+                        'brand-dark': '#222222',
+                        'brand-bg': '#121212',
+                        'brand-panel': '#1A1A1A'
                     }
                 }
             }
@@ -47,24 +47,24 @@
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-[#121212] text-white">
 
-    <header class="h-[15%] w-full bg-dhl-panel border-b-4 border-gray-800 flex shadow-2xl z-50 shrink-0">
-        <!-- Logo DHL Officiel -->
-        <div class="bg-dhl-yellow h-full flex flex-col justify-center items-center px-6 w-[22%] shadow-[5px_0_15px_rgba(0,0,0,0.5)] z-10 shrink-0">
-            <img src="https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg" alt="DHL Logo" class="w-full max-w-[180px] h-auto object-contain drop-shadow-sm">
+    <header class="h-[15%] w-full bg-brand-panel border-b-4 border-gray-800 flex shadow-2xl z-50 shrink-0">
+        <!-- Bandeau d'en-tête -->
+        <div class="bg-brand-yellow h-full flex flex-col justify-center items-center px-6 w-[22%] shadow-[5px_0_15px_rgba(0,0,0,0.5)] z-10 shrink-0">
+            <span class="text-black font-black text-lg lg:text-xl tracking-wider uppercase text-center leading-tight">3D LOGISTICS<br>SUITE</span>
         </div>
         <!-- Onglets -->
         <div class="flex-1 h-full flex bg-[#111]">
-            <button id="main-tab-box" onclick="switchMainTab('box')" class="flex-1 h-full text-base lg:text-lg font-black uppercase tracking-wider text-dhl-yellow border-b-8 border-dhl-yellow transition-all bg-transparent px-2">Optimiseur de Boîtes</button>
+            <button id="main-tab-box" onclick="switchMainTab('box')" class="flex-1 h-full text-base lg:text-lg font-black uppercase tracking-wider text-brand-yellow border-b-8 border-brand-yellow transition-all bg-transparent px-2">Optimiseur de Boîtes</button>
             <button id="main-tab-pallet" onclick="switchMainTab('pallet')" class="flex-1 h-full text-base lg:text-lg font-bold uppercase tracking-wider text-gray-400 border-b-8 border-transparent hover:text-white hover:bg-gray-800 transition-all px-2">Optimiseur de Palettes</button>
             <button id="main-tab-db" onclick="switchMainTab('db')" class="flex-1 h-full text-base lg:text-lg font-bold uppercase tracking-wider text-gray-400 border-b-8 border-transparent hover:text-white hover:bg-gray-800 transition-all px-2">Base de Données</button>
         </div>
         
         <!-- Unit Toggle -->
         <div class="h-full flex items-center justify-center gap-3 px-6 bg-[#1A1A1A] border-l-4 border-gray-800 shrink-0 z-50">
-            <span class="text-xs font-black text-dhl-yellow transition-colors duration-300" id="lbl-cm">CM</span>
+            <span class="text-xs font-black text-brand-yellow transition-colors duration-300" id="lbl-cm">CM</span>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" id="unit-toggle" class="sr-only peer" onchange="toggleUnit()">
-              <div class="w-12 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-black after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-dhl-yellow"></div>
+              <div class="w-12 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-black after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-yellow"></div>
             </label>
             <span class="text-xs font-black text-gray-500 transition-colors duration-300" id="lbl-in">INCH</span>
         </div>
@@ -75,30 +75,30 @@
         <!-- Inputs : Boîtes -->
         <div id="top-view-box" class="w-full h-full py-3 flex flex-row items-center gap-8">
             <div class="w-1/3 flex flex-col justify-center gap-2">
-                <h2 id="box-dim-title" class="text-dhl-yellow text-xl font-black uppercase tracking-wider flex items-center">
+                <h2 id="box-dim-title" class="text-brand-yellow text-xl font-black uppercase tracking-wider flex items-center">
                     <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
                     Dimensions (CM)
                 </h2>
                 <div class="flex flex-wrap gap-2 xl:gap-3 mt-1">
-                    <div class="flex items-center gap-1.5 bg-[#111] px-2.5 py-1.5 rounded-xl border-2 border-gray-600 focus-within:border-dhl-yellow w-max">
+                    <div class="flex items-center gap-1.5 bg-[#111] px-2.5 py-1.5 rounded-xl border-2 border-gray-600 focus-within:border-brand-yellow w-max">
                         <label class="text-[10px] xl:text-xs text-gray-400 uppercase font-bold">Filtre:</label>
                         <select id="box-type-filter" onchange="triggerBoxOptimization()" class="bg-transparent text-white text-xs xl:text-sm font-bold outline-none cursor-pointer min-w-[50px]">
                             <option value="Tous">Tous</option>
                         </select>
                     </div>
-                    <div class="flex items-center gap-1.5 bg-[#111] px-2.5 py-1.5 rounded-xl border-2 border-gray-600 focus-within:border-dhl-yellow w-max">
+                    <div class="flex items-center gap-1.5 bg-[#111] px-2.5 py-1.5 rounded-xl border-2 border-gray-600 focus-within:border-brand-yellow w-max">
                         <label class="text-[10px] xl:text-xs text-gray-400 uppercase font-bold">Marge:</label>
                         <input id="box-margin-input" type="number" value="1" class="w-8 xl:w-10 bg-transparent text-white text-xs xl:text-sm font-bold outline-none text-center" oninput="triggerBoxOptimization()">
                     </div>
                     <label class="flex items-center gap-1.5 cursor-pointer bg-gray-800 px-2.5 py-1.5 rounded-xl border-2 border-gray-600 hover:bg-gray-700 transition-colors w-max">
                         <span class="text-[10px] xl:text-xs text-white font-bold uppercase tracking-wider">À l'endroit</span>
-                        <input type="checkbox" id="box-keep-upright" onchange="triggerBoxOptimization()" class="w-3.5 h-3.5 accent-dhl-yellow cursor-pointer">
+                        <input type="checkbox" id="box-keep-upright" onchange="triggerBoxOptimization()" class="w-3.5 h-3.5 accent-brand-yellow cursor-pointer">
                     </label>
                 </div>
             </div>
             
             <div class="w-2/3 h-full grid grid-cols-3 gap-4 py-1">
-                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-dhl-yellow transition-all">
+                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-brand-yellow transition-all">
                     <label id="lbl-l" class="block text-xs text-gray-400 mb-0.5 font-bold uppercase tracking-wider text-center">Longueur (cm)</label>
                     <div class="flex items-center justify-between px-2">
                         <button onpointerdown="startStepBoxDim(event, 'box-form-l', -1)" onpointerup="stopStepBoxDim()" onpointerleave="stopStepBoxDim()" class="text-2xl text-gray-500 hover:text-white font-black select-none">-</button>
@@ -106,7 +106,7 @@
                         <button onpointerdown="startStepBoxDim(event, 'box-form-l', 1)" onpointerup="stopStepBoxDim()" onpointerleave="stopStepBoxDim()" class="text-2xl text-gray-500 hover:text-white font-black select-none">+</button>
                     </div>
                 </div>
-                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-dhl-yellow transition-all">
+                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-brand-yellow transition-all">
                     <label id="lbl-w" class="block text-xs text-gray-400 mb-0.5 font-bold uppercase tracking-wider text-center">Largeur (cm)</label>
                     <div class="flex items-center justify-between px-2">
                         <button onpointerdown="startStepBoxDim(event, 'box-form-w', -1)" onpointerup="stopStepBoxDim()" onpointerleave="stopStepBoxDim()" class="text-2xl text-gray-500 hover:text-white font-black select-none">-</button>
@@ -114,7 +114,7 @@
                         <button onpointerdown="startStepBoxDim(event, 'box-form-w', 1)" onpointerup="stopStepBoxDim()" onpointerleave="stopStepBoxDim()" class="text-2xl text-gray-500 hover:text-white font-black select-none">+</button>
                     </div>
                 </div>
-                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-dhl-yellow transition-all">
+                <div class="bg-[#222] p-2 rounded-xl border-2 border-gray-700 flex flex-col justify-center focus-within:border-brand-yellow transition-all">
                     <label id="lbl-h" class="block text-xs text-gray-400 mb-0.5 font-bold uppercase tracking-wider text-center">Hauteur (cm)</label>
                     <div class="flex items-center justify-between px-2">
                         <button onpointerdown="startStepBoxDim(event, 'box-form-h', -1)" onpointerup="stopStepBoxDim()" onpointerleave="stopStepBoxDim()" class="text-2xl text-gray-500 hover:text-white font-black select-none">-</button>
@@ -129,7 +129,7 @@
         <div id="top-view-pallet" class="hidden w-full h-full py-3 flex flex-row items-center gap-6">
             <div class="w-1/2 h-full bg-[#222] rounded-xl border-2 border-gray-700 p-3 flex flex-col justify-between">
                 <div class="flex justify-between items-center">
-                    <h2 class="text-dhl-yellow text-sm font-black uppercase tracking-wider flex items-center">
+                    <h2 class="text-brand-yellow text-sm font-black uppercase tracking-wider flex items-center">
                         <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         Environnement
                     </h2>
@@ -139,31 +139,30 @@
                     </div>
                 </div>
                 <div class="flex gap-3 items-center mt-1">
-                    <select id="pal-env-select" onchange="updateSelectedEnv()" class="flex-1 bg-[#111] text-white text-base font-bold px-3 py-2 rounded-xl border-2 border-gray-600 outline-none focus:border-dhl-yellow"></select>
+                    <select id="pal-env-select" onchange="updateSelectedEnv()" class="flex-1 bg-[#111] text-white text-base font-bold px-3 py-2 rounded-xl border-2 border-gray-600 outline-none focus:border-brand-yellow"></select>
                     <div class="bg-[#111] border-2 border-gray-600 rounded-xl px-3 py-1.5 text-center">
                         <div class="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-0.5">Dimensions (L × l × H)</div>
-                        <div class="text-base text-white font-mono font-black"><span id="pal-env-l"></span> × <span id="pal-env-w"></span> × <span id="pal-env-h" class="text-dhl-yellow"></span></div>
+                        <div class="text-base text-white font-mono font-black"><span id="pal-env-l"></span> × <span id="pal-env-w"></span> × <span id="pal-env-h" class="text-brand-yellow"></span></div>
                     </div>
                 </div>
             </div>
             
             <div class="w-1/2 h-full bg-[#222] rounded-xl border-2 border-gray-700 p-3 flex flex-col justify-between">
                 <div class="flex justify-between items-center">
-                    <h2 class="text-dhl-yellow text-sm font-black uppercase tracking-wider flex items-center">
+                    <h2 class="text-brand-yellow text-sm font-black uppercase tracking-wider flex items-center">
                         <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                         Article
                     </h2>
                     <label class="flex items-center gap-2 cursor-pointer bg-gray-800 px-3 py-1.5 rounded-xl border-2 border-gray-600 hover:bg-gray-700 transition-colors">
                         <span class="text-xs text-white font-bold uppercase tracking-wider">Garder à l'endroit</span>
-                        <input type="checkbox" id="pal-keep-upright" onchange="triggerPalletOptimization()" class="w-4 h-4 accent-dhl-yellow cursor-pointer">
+                        <input type="checkbox" id="pal-keep-upright" onchange="triggerPalletOptimization()" class="w-4 h-4 accent-brand-yellow cursor-pointer">
                     </label>
                 </div>
                 <div class="flex gap-3 items-center mt-1 relative">
                     <div class="relative flex-1">
-                        <input type="text" id="pal-search-input" placeholder="Rechercher une boîte..." class="w-full bg-[#111] text-white text-base font-bold pl-10 pr-3 py-2 rounded-xl border-2 border-gray-600 outline-none focus:border-dhl-yellow transition-colors" onfocus="showPalletBoxList()" onblur="hidePalletBoxList()" onkeyup="filterPalletBoxes()">
+                        <input type="text" id="pal-search-input" placeholder="Rechercher une boîte..." class="w-full bg-[#111] text-white text-base font-bold pl-10 pr-3 py-2 rounded-xl border-2 border-gray-600 outline-none focus:border-brand-yellow transition-colors" onfocus="showPalletBoxList()" onblur="hidePalletBoxList()" onkeyup="filterPalletBoxes()">
                         <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         
-                        <!-- Added onmousedown="event.preventDefault()" to fix scrollbar issue -->
                         <div id="pal-custom-datalist" onmousedown="event.preventDefault()" class="hidden absolute top-full left-0 w-full bg-[#1A1A1A] border-2 border-gray-600 mt-1 rounded-xl max-h-64 overflow-y-auto z-50 shadow-2xl"></div>
                     </div>
                     <div class="bg-[#111] border-2 border-gray-600 rounded-xl px-3 py-1.5 text-center">
@@ -191,10 +190,10 @@
                     <button onclick="exportCSV()" class="bg-[#333] hover:bg-gray-600 text-white text-xs font-bold px-4 rounded-xl transition-colors uppercase">Exporter CSV</button>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="exportMatrixExcel()" class="bg-dhl-yellow hover:bg-yellow-500 text-black font-black uppercase text-xs px-4 rounded-xl shadow-lg transition-colors flex items-center">
+                    <button onclick="exportMatrixExcel()" class="bg-brand-yellow hover:bg-yellow-500 text-black font-black uppercase text-xs px-4 rounded-xl shadow-lg transition-colors flex items-center">
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Matrice (Excel)
                     </button>
-                    <button onclick="toggleDbAddForm()" class="bg-dhl-red hover:bg-red-700 text-white font-black uppercase text-xs px-4 rounded-xl shadow-lg transition-colors">+ Ajouter</button>
+                    <button onclick="toggleDbAddForm()" class="bg-brand-red hover:bg-red-700 text-white font-black uppercase text-xs px-4 rounded-xl shadow-lg transition-colors">+ Ajouter</button>
                 </div>
             </div>
         </div>
@@ -210,7 +209,7 @@
                 <div id="box-result-section" class="hidden flex-col h-full">
                     <div class="flex justify-between items-end border-b-2 border-gray-700 pb-2 mb-3 shrink-0">
                         <h3 class="text-xl font-black text-white uppercase tracking-wider">Top 5 Recommandations</h3>
-                        <span id="margin-badge" class="text-xs font-bold text-dhl-yellow bg-dhl-yellow/10 px-3 py-1 rounded-lg border border-dhl-yellow/30">Marge incluse (1cm)</span>
+                        <span id="margin-badge" class="text-xs font-bold text-brand-yellow bg-brand-yellow/10 px-3 py-1 rounded-lg border border-brand-yellow/30">Marge incluse (1cm)</span>
                     </div>
                     <div id="box-top-results" class="flex-1 overflow-y-auto pr-1.5 flex flex-col gap-2.5 pb-2"></div>
                 </div>
@@ -230,15 +229,15 @@
                     <h3 class="text-lg font-black text-white uppercase tracking-wider border-b-2 border-gray-700 pb-2 mb-3 shrink-0">Stratégies de Palettisation</h3>
                     <div class="flex-1 overflow-y-auto pr-1.5 flex flex-col gap-3 pb-2">
                         <!-- Carte Solidité -->
-                        <div id="pal-card-solid" onclick="selectPalletStrategy('solid')" class="bg-gradient-to-br from-[#111] to-[#1a1a1a] p-3.5 rounded-xl border-3 border-dhl-yellow cursor-pointer relative shadow-[0_0_12px_rgba(255,204,0,0.15)] transition-all">
+                        <div id="pal-card-solid" onclick="selectPalletStrategy('solid')" class="bg-gradient-to-br from-[#111] to-[#1a1a1a] p-3.5 rounded-xl border-3 border-brand-yellow cursor-pointer relative shadow-[0_0_12px_rgba(255,204,0,0.15)] transition-all">
                             <div class="flex justify-between items-center mb-1.5">
                                 <div class="flex items-center gap-2 text-white font-black text-sm uppercase tracking-wider"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg> Priorité Solidité</div>
                                 <div class="flex items-center gap-2">
-                                    <span class="bg-dhl-yellow text-black text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-sm">Recommandé</span>
-                                    <div class="text-right leading-tight"><span id="pal-res-solid-layers" class="text-white font-bold text-sm">0</span><span class="text-[10px] text-gray-400 ml-0.5">couches</span><br><span class="text-[9px] text-dhl-yellow uppercase font-bold tracking-wider">Croisement</span></div>
+                                    <span class="bg-brand-yellow text-black text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-sm">Recommandé</span>
+                                    <div class="text-right leading-tight"><span id="pal-res-solid-layers" class="text-white font-bold text-sm">0</span><span class="text-[10px] text-gray-400 ml-0.5">couches</span><br><span class="text-[9px] text-brand-yellow uppercase font-bold tracking-wider">Croisement</span></div>
                                 </div>
                             </div>
-                            <div class="text-3xl font-black text-dhl-yellow font-mono"><span id="pal-res-solid-qty">0</span><span class="text-sm font-bold text-gray-500 ml-2">boîtes</span></div>
+                            <div class="text-3xl font-black text-brand-yellow font-mono"><span id="pal-res-solid-qty">0</span><span class="text-sm font-bold text-gray-500 ml-2">boîtes</span></div>
                         </div>
 
                         <!-- Carte Quantité -->
@@ -253,8 +252,8 @@
                         <!-- Slider -->
                         <div id="pal-layer-control" class="bg-[#222] p-3 rounded-xl border border-gray-700 shadow-inner shrink-0 mt-1">
                             <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-xs text-gray-300 font-bold uppercase tracking-wider flex items-center"><svg class="w-4 h-4 mr-1.5 text-dhl-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> Visualisation</span>
-                                <span id="pal-layer-text" class="text-xs text-dhl-yellow font-black font-mono border border-dhl-yellow/40 px-2 py-0.5 rounded bg-black/50">Toutes</span>
+                                <span class="text-xs text-gray-300 font-bold uppercase tracking-wider flex items-center"><svg class="w-4 h-4 mr-1.5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> Visualisation</span>
+                                <span id="pal-layer-text" class="text-xs text-brand-yellow font-black font-mono border border-brand-yellow/40 px-2 py-0.5 rounded bg-black/50">Toutes</span>
                             </div>
                             <input type="range" id="pal-layer-slider" min="1" max="1" value="1" oninput="updatePalletLayerVisibility()">
                         </div>
@@ -265,9 +264,9 @@
             <!-- Bottom DB Results -->
             <div id="bottom-view-db" class="hidden flex-1 flex flex-col gap-3">
                 <div id="db-add-form" class="bg-[#222] rounded-xl p-5 border-2 border-gray-600 hidden shrink-0 shadow-xl mb-3">
-                    <h3 class="text-dhl-yellow text-lg font-black uppercase tracking-wider mb-3">Ajouter un Élément</h3>
+                    <h3 class="text-brand-yellow text-lg font-black uppercase tracking-wider mb-3">Ajouter un Élément</h3>
                     <div class="grid grid-cols-6 gap-3 mb-3" id="db-add-inputs"></div>
-                    <button onclick="addDbEntry()" class="w-full bg-dhl-red hover:bg-red-700 text-white text-base font-black uppercase tracking-wider rounded-xl py-3 shadow-lg transition-colors">Sauvegarder</button>
+                    <button onclick="addDbEntry()" class="w-full bg-brand-red hover:bg-red-700 text-white text-base font-black uppercase tracking-wider rounded-xl py-3 shadow-lg transition-colors">Sauvegarder</button>
                 </div>
 
                 <div class="bg-[#222] rounded-xl border-2 border-gray-700 flex-1 overflow-hidden flex flex-col shadow-inner">
@@ -296,11 +295,11 @@
             
             <div id="legend-box" class="absolute top-5 right-5 bg-black/80 backdrop-blur-md border border-gray-700 p-3 rounded-xl flex flex-col gap-2 z-10 shadow-xl">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-4 h-4 border-2 border-dhl-yellow bg-transparent rounded-sm"></div>
+                    <div class="w-4 h-4 border-2 border-brand-yellow bg-transparent rounded-sm"></div>
                     <span class="text-xs font-black text-gray-200 uppercase tracking-wider">Base de données</span>
                 </div>
                 <div class="flex items-center gap-2.5">
-                    <div class="w-4 h-4 bg-dhl-red rounded-sm border border-red-800"></div>
+                    <div class="w-4 h-4 bg-brand-red rounded-sm border border-red-800"></div>
                     <span class="text-xs font-black text-gray-200 uppercase tracking-wider">Article testé</span>
                 </div>
             </div>
@@ -311,7 +310,7 @@
                     <span class="text-xs font-black text-gray-200 uppercase tracking-wider">Palette / Sol</span>
                 </div>
                 <div class="flex items-center gap-2.5">
-                    <div class="w-4 h-4 bg-dhl-red rounded-sm border border-red-800"></div>
+                    <div class="w-4 h-4 bg-brand-red rounded-sm border border-red-800"></div>
                     <span class="text-xs font-black text-gray-200 uppercase tracking-wider">Articles (Boîtes)</span>
                 </div>
             </div>
@@ -325,7 +324,7 @@
     <!-- Modal de suppression -->
     <div id="delete-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/90 backdrop-blur-sm">
         <div class="bg-[#1A1A1A] border-4 border-gray-700 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,1)] w-[380px] overflow-hidden modal-animate">
-            <div class="bg-dhl-red p-3.5 flex items-center gap-3">
+            <div class="bg-brand-red p-3.5 flex items-center gap-3">
                 <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                 <h3 class="text-white font-black text-lg uppercase tracking-wider">Confirmation</h3>
             </div>
@@ -333,7 +332,7 @@
                 <p class="text-gray-300 text-base mb-5 font-medium">Voulez-vous supprimer <span id="delete-item-name" class="font-black text-white text-lg px-2 py-0.5 bg-black rounded border border-gray-700"></span> ?</p>
                 <div class="flex justify-end gap-2.5">
                     <button onclick="closeDeleteModal()" class="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-gray-400 hover:text-white bg-[#222] rounded-xl border border-gray-700 transition-colors">Annuler</button>
-                    <button onclick="confirmDelete()" class="px-5 py-2.5 bg-dhl-red hover:bg-red-700 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg transition-colors">Supprimer</button>
+                    <button onclick="confirmDelete()" class="px-5 py-2.5 bg-brand-red hover:bg-red-700 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg transition-colors">Supprimer</button>
                 </div>
             </div>
         </div>
@@ -342,16 +341,16 @@
     <script>
         const defaultBoxes = [
             { name: "439012335", type: "RSC", l: 3, w: 2, h: 9 }, { name: "439012336", type: "RSC", l: 10, w: 2, h: 3 }, { name: "439012125", type: "RSC", l: 5, w: 5, h: 8 },
-            { name: "219701802", type: "BRP", l: 11.5, w: 6, h: 6 }, { name: "219704557", type: "BRP", l: 6, w: 6, h: 12 }, { name: "219700486", type: "BRP", l: 9, w: 9, h: 9 },
-            { name: "219704157", type: "BRP", l: 15, w: 9, h: 6 }, { name: "439043300", type: "DIEC", l: 12, w: 12, h: 7 }, { name: "439012128", type: "RSC", l: 10, w: 10, h: 13 },
-            { name: "219704158", type: "BRP", l: 22, w: 14, h: 7 }, { name: "439052900", type: "RSC", l: 20, w: 14, h: 9 }, { name: "439043800", type: "RSC", l: 20, w: 20, h: 7 },
-            { name: "439012300", type: "RSC", l: 65, w: 7, h: 7 }, { name: "439046700", type: "RSC", l: 23, w: 12, h: 14 }, { name: "219704126", type: "BRP", l: 22, w: 14, h: 13 },
+            { name: "219701802", type: "STD", l: 11.5, w: 6, h: 6 }, { name: "219704557", type: "STD", l: 6, w: 6, h: 12 }, { name: "219700486", type: "STD", l: 9, w: 9, h: 9 },
+            { name: "219704157", type: "STD", l: 15, w: 9, h: 6 }, { name: "439043300", type: "DIEC", l: 12, w: 12, h: 7 }, { name: "439012128", type: "RSC", l: 10, w: 10, h: 13 },
+            { name: "219704158", type: "STD", l: 22, w: 14, h: 7 }, { name: "439052900", type: "RSC", l: 20, w: 14, h: 9 }, { name: "439043800", type: "RSC", l: 20, w: 20, h: 7 },
+            { name: "439012300", type: "RSC", l: 65, w: 7, h: 7 }, { name: "439046700", type: "RSC", l: 23, w: 12, h: 14 }, { name: "219704126", type: "STD", l: 22, w: 14, h: 13 },
             { name: "704500335", type: "RSC", l: 22, w: 14, h: 13 }, { name: "439012219", type: "RSC", l: 22, w: 18, h: 12 }, { name: "439006500", type: "RSC", l: 20, w: 15, h: 16 },
-            { name: "439012264", type: "RSC", l: 19, w: 11, h: 23 }, { name: "219701807", type: "BRP", l: 86, w: 14, h: 4 }, { name: "439012301", type: "RSC", l: 42, w: 10, h: 12 },
+            { name: "439012264", type: "RSC", l: 19, w: 11, h: 23 }, { name: "219701807", type: "STD", l: 86, w: 14, h: 4 }, { name: "439012301", type: "RSC", l: 42, w: 10, h: 12 },
             { name: "439012262", type: "RSC", l: 103, w: 7, h: 7 }, { name: "439006600", type: "RSC", l: 16, w: 13, h: 25 }, { name: "439012180", type: "RSC", l: 46, w: 11, h: 11 },
             { name: "439012119", type: "RSC", l: 25, w: 25, h: 9 }, { name: "439012129", type: "RSC", l: 54, w: 8, h: 16 }, { name: "439046300", type: "RSC", l: 21, w: 21, h: 16 },
             { name: "439012265", type: "RSC", l: 19, w: 15, h: 25 }, { name: "439012344", type: "DIEC", l: 9, w: 7, h: 118 }, { name: "439012266", type: "RSC", l: 25, w: 13, h: 25 },
-            { name: "219704159", type: "BRP", l: 28, w: 20, h: 16 }, { name: "439006700", type: "RSC", l: 28, w: 20, h: 16 }, { name: "439012345", type: "RSC", l: 23, w: 14, h: 28 },
+            { name: "219704159", type: "STD", l: 28, w: 20, h: 16 }, { name: "439006700", type: "RSC", l: 28, w: 20, h: 16 }, { name: "439012345", type: "RSC", l: 23, w: 14, h: 28 },
             { name: "704500140", type: "RSC", l: 87, w: 14, h: 8 }, { name: "439081600", type: "RSC", l: 48, w: 21, h: 10 }, { name: "439012130", type: "RSC", l: 54, w: 17, h: 12 },
             { name: "439012131", type: "RSC", l: 54, w: 13, h: 16 }, { name: "439012245", type: "RSC", l: 25, w: 25, h: 18 }, { name: "439012296", type: "RSC", l: 23, w: 23, h: 22 },
             { name: "439012283", type: "DIEC", l: 65, w: 14, h: 13 }, { name: "704500036", type: "RSC", l: 37, w: 16, h: 20 }, { name: "439012270F", type: "STD", l: 115, w: 115, h: 1 },
@@ -362,7 +361,7 @@
             { name: "439012210", type: "RSC", l: 32, w: 23, h: 34 }, { name: "439012196", type: "RSC", l: 41, w: 26, h: 25 }, { name: "439012115", type: "DIEC", l: 16, w: 10, h: 171 },
             { name: "439007200", type: "RSC", l: 56, w: 31, h: 16 }, { name: "439007000", type: "RSC", l: 48, w: 26, h: 23 }, { name: "439012222", type: "RSC", l: 35, w: 35, h: 24 },
             { name: "439012134", type: "FOL", l: 92, w: 8, h: 41 }, { name: "439016106", type: "RSC", l: 52, w: 28, h: 21 }, { name: "439012220", type: "DIEC", l: 31, w: 25, h: 40 },
-            { name: "219701817", type: "BRP", l: 56, w: 38, h: 15 }, { name: "439012288", type: "RSC", l: 56, w: 25, h: 23 }, { name: "439012223", type: "RSC", l: 40, w: 40, h: 25 },
+            { name: "219701817", type: "STD", l: 56, w: 38, h: 15 }, { name: "439012288", type: "RSC", l: 56, w: 25, h: 23 }, { name: "439012223", type: "RSC", l: 40, w: 40, h: 25 },
             { name: "439012132", type: "RSC", l: 56, w: 28, h: 27 }, { name: "439012139", type: "FOL", l: 63, w: 17, h: 40 }, { name: "439075000", type: "RSC", l: 59, w: 26, h: 29 },
             { name: "439016111", type: "RSFL", l: 47, w: 35, h: 28 }, { name: "439043700", type: "RSFL", l: 96, w: 23, h: 21 }, { name: "439096200", type: "RSC", l: 50, w: 49, h: 19 },
             { name: "439012282", type: "RSC", l: 46, w: 33, h: 32 }, { name: "439117002", type: "RSC", l: 46, w: 33, h: 32 }, { name: "439051700", type: "RSC", l: 31, w: 15, h: 107 },
@@ -385,7 +384,7 @@
             { name: "439012343", type: "FOL", l: 141, w: 49, h: 44 }, { name: "439012192", type: "FOL", l: 113, w: 22, h: 124 }, { name: "439012355", type: "FOL", l: 43, w: 57, h: 127 },
             { name: "439012102", type: "RSC", l: 81, w: 30, h: 129 }, { name: "439012170", type: "FOL", l: 137, w: 21, h: 120 }, { name: "439012162", type: "RHSC", l: 116, w: 56, h: 56 },
             { name: "439012309", type: "FOL", l: 82, w: 112, h: 41 }, { name: "439012307", type: "RSC", l: 112, w: 67, h: 61 }, { name: "439012101", type: "FOL", l: 100, w: 44, h: 115 },
-            { name: "439012292G", type: "STD", l: 127, w: 94, h: 44 }, { name: "291004894", type: "BRP", l: 128, w: 51, h: 81 }, { name: "291005607", type: "BRP", l: 156, w: 29, h: 120 },
+            { name: "439012292G", type: "STD", l: 127, w: 94, h: 44 }, { name: "291004894", type: "STD", l: 128, w: 51, h: 81 }, { name: "291005607", type: "STD", l: 156, w: 29, h: 120 },
             { name: "439012333", type: "FOL", l: 129, w: 105, h: 51 }, { name: "439012318", type: "FOL", l: 101, w: 48, h: 144 }, { name: "439012324", type: "FOL", l: 176, w: 58, h: 70 },
             { name: "439090801", type: "FOL", l: 114, w: 114, h: 68 }, { name: "439012255", type: "PADX", l: 152, w: 61, h: 129 }, { name: "439012272", type: "RSSF", l: 210, w: 108, h: 55 },
             { name: "439012270", type: "RSSF", l: 120, w: 120, h: 102 }, { name: "439012240", type: "RSSF", l: 102, w: 122, h: 182 }, { name: "439012334", type: "RHSC", l: 169, w: 146, h: 98 }
@@ -404,14 +403,14 @@
         const CM_TO_IN = 0.393701;
         const IN_TO_CM = 2.54;
 
-        try { boxDatabase = JSON.parse(localStorage.getItem('dhlBoxDB_v7')) || defaultBoxes; } 
+        try { boxDatabase = JSON.parse(localStorage.getItem('boxDB_v8')) || JSON.parse(localStorage.getItem('dhlBoxDB_v7')) || defaultBoxes; } 
         catch (e) { boxDatabase = defaultBoxes; }
-        try { envDatabase = JSON.parse(localStorage.getItem('dhlEnvDB_v7')) || defaultEnvs; } 
+        try { envDatabase = JSON.parse(localStorage.getItem('envDB_v8')) || JSON.parse(localStorage.getItem('dhlEnvDB_v7')) || defaultEnvs; } 
         catch (e) { envDatabase = defaultEnvs; }
 
         function saveDatabases() {
-            localStorage.setItem('dhlBoxDB_v7', JSON.stringify(boxDatabase));
-            localStorage.setItem('dhlEnvDB_v7', JSON.stringify(envDatabase));
+            localStorage.setItem('boxDB_v8', JSON.stringify(boxDatabase));
+            localStorage.setItem('envDB_v8', JSON.stringify(envDatabase));
             updateDbUI(); updateBoxTypeFilter(); updateEnvDropdown(); renderPalletDropdown();
         }
 
@@ -419,9 +418,9 @@
             isInch = document.getElementById('unit-toggle').checked;
             
             document.getElementById('lbl-cm').classList.toggle('text-gray-500', isInch);
-            document.getElementById('lbl-cm').classList.toggle('text-dhl-yellow', !isInch);
+            document.getElementById('lbl-cm').classList.toggle('text-brand-yellow', !isInch);
             document.getElementById('lbl-in').classList.toggle('text-gray-500', !isInch);
-            document.getElementById('lbl-in').classList.toggle('text-dhl-yellow', isInch);
+            document.getElementById('lbl-in').classList.toggle('text-brand-yellow', isInch);
 
             const labelU = isInch ? 'IN' : 'CM';
             const tableU = isInch ? 'po' : 'cm'; 
@@ -457,7 +456,7 @@
         function switchMainTab(mode) {
             currentMainMode = mode;
             activeCameraMode = null;
-            const act = "flex-1 h-full text-base lg:text-lg font-black uppercase tracking-wider text-dhl-yellow border-b-8 border-dhl-yellow transition-all bg-transparent px-2";
+            const act = "flex-1 h-full text-base lg:text-lg font-black uppercase tracking-wider text-brand-yellow border-b-8 border-brand-yellow transition-all bg-transparent px-2";
             const inact = "flex-1 h-full text-base lg:text-lg font-bold uppercase tracking-wider text-gray-400 border-b-8 border-transparent hover:text-white hover:bg-gray-800 transition-all px-2";
             
             document.getElementById('main-tab-box').className = mode === 'box' ? act : inact;
@@ -548,7 +547,7 @@
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispL}</td>
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispW}</td>
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispH}</td>
-                            <td class="py-3 px-3 text-center"><button onclick="openDeleteModal('box', '${item.name}')" class="text-gray-500 hover:text-dhl-red transition-colors p-1.5"><svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td>
+                            <td class="py-3 px-3 text-center"><button onclick="openDeleteModal('box', '${item.name}')" class="text-gray-500 hover:text-brand-red transition-colors p-1.5"><svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td>
                         </tr>`;
                 });
                 document.getElementById('db-add-inputs').innerHTML = `
@@ -572,7 +571,7 @@
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispL}</td>
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispW}</td>
                             <td class="py-3 px-2 text-sm text-center text-gray-300 font-mono">${dispH}</td>
-                            <td class="py-3 px-3 text-center"><button onclick="openDeleteModal('env', '${item.name}')" class="text-gray-500 hover:text-dhl-red transition-colors p-1.5"><svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td>
+                            <td class="py-3 px-3 text-center"><button onclick="openDeleteModal('env', '${item.name}')" class="text-gray-500 hover:text-brand-red transition-colors p-1.5"><svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></td>
                         </tr>`;
                 });
                 document.getElementById('db-add-inputs').innerHTML = `
@@ -619,7 +618,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'dhl_base_de_donnees.csv';
+            a.download = 'base_de_donnees.csv';
             a.click();
             URL.revokeObjectURL(url);
         }
@@ -688,17 +687,14 @@
         let stepInterval = null;
 
         function startStepBoxDim(event, id, step) {
-            // Ignorer le clic droit de la souris
             if (event.button !== 0 && event.pointerType === 'mouse') return;
             
-            // Action immédiate (le premier clic)
             stepBoxDim(id, step);
             
-            // Délai avant d'enclencher la répétition rapide (300ms)
             stepTimeout = setTimeout(() => {
                 stepInterval = setInterval(() => {
                     stepBoxDim(id, step);
-                }, 100); // Répétition toutes les 100ms
+                }, 100);
             }, 300);
         }
 
@@ -769,11 +765,11 @@
                     const dispH = isInch ? (t.box.h * CM_TO_IN).toFixed(1) : t.box.h;
                     
                     list.innerHTML += `
-                        <div onclick="visualizeBox('${t.box.name}', ${t.fit.drawDims[0]}, ${t.fit.drawDims[1]}, ${t.fit.drawDims[2]})" class="p-2.5 rounded-xl border cursor-pointer transition-all ${isB ? 'bg-[#222] border-dhl-yellow shadow-md' : 'bg-[#111] border-gray-700 hover:border-gray-500'}">
+                        <div onclick="visualizeBox('${t.box.name}', ${t.fit.drawDims[0]}, ${t.fit.drawDims[1]}, ${t.fit.drawDims[2]})" class="p-2.5 rounded-xl border cursor-pointer transition-all ${isB ? 'bg-[#222] border-brand-yellow shadow-md' : 'bg-[#111] border-gray-700 hover:border-gray-500'}">
                             <div class="flex justify-between items-center pointer-events-none">
                                 <div>
                                     <div class="flex items-center gap-2.5">
-                                        <span class="${isB ? 'text-lg text-dhl-yellow' : 'text-base text-gray-200'} font-black">${t.box.name}</span>
+                                        <span class="${isB ? 'text-lg text-brand-yellow' : 'text-base text-gray-200'} font-black">${t.box.name}</span>
                                         <span class="text-gray-400 text-[10px] font-bold bg-black/40 px-1.5 py-0.5 rounded uppercase tracking-wider border border-gray-700">${t.box.type}</span>
                                     </div>
                                     <p class="text-gray-400 text-xs font-mono mt-0.5 font-medium">${dispL} × ${dispW} × ${dispH} ${unitLabel}</p>
@@ -848,7 +844,7 @@
                 const dispW = isInch ? (b.w * CM_TO_IN).toFixed(1) : b.w;
                 const dispH = isInch ? (b.h * CM_TO_IN).toFixed(1) : b.h;
 
-                list.innerHTML += `<div onmousedown="selectPalletBox('${b.name}')" class="px-3 py-2.5 border-b border-gray-700 hover:bg-dhl-yellow hover:text-black cursor-pointer transition-colors text-white font-bold flex justify-between items-center text-sm">
+                list.innerHTML += `<div onmousedown="selectPalletBox('${b.name}')" class="px-3 py-2.5 border-b border-gray-700 hover:bg-brand-yellow hover:text-black cursor-pointer transition-colors text-white font-bold flex justify-between items-center text-sm">
                     <span>${b.name}</span>
                     <span class="opacity-70 font-mono text-xs">${dispL} × ${dispW} × ${dispH}</span>
                 </div>`;
@@ -945,7 +941,7 @@
 
         function selectPalletStrategy(strat) {
             activePalletStrategy = strat;
-            const aS = "bg-gradient-to-br from-[#111] to-[#1a1a1a] p-3.5 rounded-xl border-3 border-dhl-yellow cursor-pointer relative shadow-[0_0_12px_rgba(255,204,0,0.15)] transition-all";
+            const aS = "bg-gradient-to-br from-[#111] to-[#1a1a1a] p-3.5 rounded-xl border-3 border-brand-yellow cursor-pointer relative shadow-[0_0_12px_rgba(255,204,0,0.15)] transition-all";
             const aQ = "bg-gradient-to-br from-[#111] to-[#1a1a1a] p-3.5 rounded-xl border-3 border-blue-400 cursor-pointer relative shadow-[0_0_12px_rgba(59,130,246,0.15)] transition-all";
             const inact = "bg-[#111] p-3.5 rounded-xl border-3 border-gray-700 cursor-pointer opacity-75 hover:opacity-100 transition-all";
             document.getElementById('pal-card-solid').className = strat === 'solid' ? aS : inact;
@@ -991,7 +987,6 @@
             const iCube = new THREE.Mesh(new THREE.BoxGeometry(dL, dH, dW), new THREE.MeshPhongMaterial({ color: 0xD40511, shininess: 30 }));
             iCube.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(dL, dH, dW)), new THREE.LineBasicMaterial({ color: 0x000, opacity: 0.5, transparent: true })));
             
-            // L'article est centré verticalement dans la boîte (marge répartie sur les 6 côtés)
             iCube.position.y = (b.h/2) + 0.1; 
             viewGroup.add(iCube);
             
@@ -1059,10 +1054,11 @@
                 ws_data.push(row);
             });
             const ws = XLSX.utils.aoa_to_sheet(ws_data); ws['!cols'] = [{wch:15}, {wch:10}, {wch:8}, {wch:8}, {wch:8}, ...envDatabase.map(() => ({wch:20}))];
-            XLSX.utils.book_append_sheet(wb, ws, "Matrice DHL"); XLSX.writeFile(wb, "dhl_matrice_globale.xlsx");
+            XLSX.utils.book_append_sheet(wb, ws, "Matrice Globale"); XLSX.writeFile(wb, "matrice_globale.xlsx");
         }
 
         window.onload = () => { init3D(); updateBoxTypeFilter(); updateEnvDropdown(); renderPalletDropdown(); switchMainTab('box'); };
     </script>
 </body>
 </html>
+```[cite: 11]
