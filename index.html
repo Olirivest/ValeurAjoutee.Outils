@@ -30,6 +30,18 @@ body {
   border-radius: 8px;
   margin-bottom: 24px;
 }
+.eyebrow-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-word {
+  font-weight: 950;
+  font-style: italic;
+  letter-spacing: -0.075em;
+  color: #D40511;
+  font-size: 22px;
+}
 .eyebrow {
   font-size: 12px;
   font-weight: 800;
@@ -125,7 +137,10 @@ h1 {
 <body>
 <main class="app">
   <div class="brand-bar"></div>
-  <div class="eyebrow">Portail d'outils · 3PP</div>
+  <div class="eyebrow-wrap">
+    <span class="brand-word">DHL</span>
+    <span class="eyebrow">Portail d'outils · 3PP</span>
+  </div>
   <h1>Outils d'opération &amp; d'impression</h1>
   <p class="subtitle">Sélectionnez un outil d'impression d'étiquettes ou un formulaire opérationnel.</p>
 
@@ -136,4 +151,53 @@ h1 {
         <div class="tile-icon" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <span class="tile-tag">Impression 4 × 6 po</span>
+        <h2>Outil d'impression – Étiquette d'identification</h2>
+        <p>Génération et impression d'étiquettes bilingues « Ouvrir la boîte » pour pièces unitaires ou par paquets.</p>
+      </div>
+      <span class="tile-cta">Ouvrir l'outil →</span>
+    </a>
+
+    <!-- Tuile 2 : Retaille Boxmat -->
+    <a class="tile accent-yellow" href="retaille-boxmat.html">
+      <div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <span class="tile-tag">Impression 4 × 6 po</span>
+        <h2>Retaille Boxmat</h2>
+        <p>Impression des étiquettes de dimensions et grille de suivi de consommation pour les retailles de carton.</p>
+      </div>
+      <span class="tile-cta">Ouvrir l'outil →</span>
+    </a>
+
+    <!-- Tuile 3 : Formulaire OSD (SharePoint) -->
+    <a class="tile" href="https://dpdhl.sharepoint.com/:l:/t/SJSR-Valeur_Rajoute/JADRbsvoYu7_Q4TBGNYf7oagAZWcFETKgcLXLAvHLJw_65s?nav=MTU5Nzg0Y2ItNDUxMC00YzQ2LWI0NDYtMTdmMGE1YzNhZTQw" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="tile-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <span class="tile-tag">SharePoint · Externe</span>
+        <h2>Formulaire OSD</h2>
+        <p>Déclaration et suivi des écarts de réception (Over, Short &amp; Damaged) sur la liste SharePoint SJSR.</p>
+      </div>
+      <span class="tile-cta">Ouvrir le formulaire ↗</span>
+    </a>
+  </section>
+</main>
+</body>
+</html>
