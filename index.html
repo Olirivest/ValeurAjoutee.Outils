@@ -3,201 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Outils d'opération · 3PP</title>
+<title>Portail d'outils · 3PP</title>
 <link rel="icon" type="image/x-icon" href="IconeOutilsImpression.ico">
 <style>
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #202020;
-  background: #fff9dc;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #181a1f;
+  --muted: #5b6270;
+  --border: #e3e6ec;
+  --accent: #c81e1e;
+  --accent-soft: #fef2f2;
+  --gold: #eab308;
+  --gold-soft: #fefce8;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.12);
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
-.app {
-  width: 100%;
+
+.wrap {
   max-width: 1040px;
-  margin: 44px auto;
-  padding: 0 24px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
 }
-.brand-bar {
-  height: 10px;
-  background: linear-gradient(90deg, #FFCC00 0 78%, #D40511 78% 100%);
-  border-radius: 8px;
-  margin-bottom: 24px;
+
+.top-bar {
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0 65%, var(--gold) 65% 100%);
+  margin-bottom: 18px;
 }
-.eyebrow-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.brand-word {
-  font-weight: 950;
-  font-style: italic;
-  letter-spacing: -0.075em;
-  color: #D40511;
-  font-size: 22px;
-}
-.eyebrow {
+
+.kicker {
   font-size: 12px;
-  font-weight: 800;
-  color: #D40511;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
+
 h1 {
+  margin: 0 0 10px;
   font-size: 32px;
-  letter-spacing: -0.04em;
-  margin: 6px 0 8px;
-  color: #202020;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
-.subtitle {
-  font-size: 15px;
-  color: #645f53;
-  margin: 0 0 32px;
+
+.lead {
+  margin: 0 0 36px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 620px;
 }
-.tiles {
+
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
+
 .tile {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #fff;
-  border: 1px solid #eadca0;
-  border-top: 5px solid #D40511;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 26px;
+  padding: 24px;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 10px 28px rgba(142, 113, 0, 0.10);
+  box-shadow: var(--shadow);
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
-.tile:hover, .tile:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(142, 113, 0, 0.18);
-  border-color: #D40511;
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #cbd2de;
   outline: none;
 }
-.tile.accent-yellow {
-  border-top-color: #FFCC00;
-}
-.tile-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: #fff5bf;
-  color: #D40511;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+.icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
   margin-bottom: 18px;
 }
-.tile-tag {
+
+.tile.secondary .icon-box {
+  background: var(--gold-soft);
+  color: #854d0e;
+}
+
+.badge {
   display: inline-block;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #645f53;
+  letter-spacing: 0.06em;
+  color: var(--muted);
   margin-bottom: 6px;
 }
+
 .tile h2 {
-  font-size: 20px;
-  line-height: 1.25;
   margin: 0 0 10px;
-  color: #1c1c1c;
+  font-size: 19px;
+  line-height: 1.3;
 }
+
 .tile p {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #5c574c;
   margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
 }
-.tile-cta {
+
+.action {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 800;
-  color: #D40511;
 }
-@media (max-width: 640px) {
-  .app { margin: 24px auto; padding: 0 16px; }
-  h1 { font-size: 26px; }
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wrap {
+    padding: 32px 18px 48px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
 <body>
-<main class="app">
-  <div class="brand-bar"></div>
-  <div class="eyebrow-wrap">
-    <span class="brand-word">DHL</span>
-    <span class="eyebrow">Portail d'outils · 3PP</span>
-  </div>
-  <h1>Outils d'opération &amp; d'impression</h1>
-  <p class="subtitle">Sélectionnez un outil d'impression d'étiquettes ou un formulaire opérationnel.</p>
+  <main class="wrap">
+    <div class="top-bar"></div>
+    <div class="kicker">Opérations · 3PP</div>
+    <h1>Outils et formulaires</h1>
+    <p class="lead">Choisissez l'outil d'impression d'étiquettes ou accédez directement au formulaire OSD.</p>
 
-  <section class="tiles" aria-label="Outils disponibles">
-    <!-- Tuile 1 : Outil d'impression - Étiquette d'identification -->
-    <a class="tile" href="etiquette-identification.html">
-      <div>
-        <div class="tile-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
+    <section class="grid" aria-label="Sélection des outils">
+      <a class="tile" href="etiquette-identification.html">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <span class="badge">Étiquettes 4 × 6 po</span>
+          <h2>Outil d'impression – Étiquette d'identification</h2>
+          <p>Impression d'étiquettes d'identification pour pièces unitaires et paquets.</p>
         </div>
-        <span class="tile-tag">Impression 4 × 6 po</span>
-        <h2>Outil d'impression – Étiquette d'identification</h2>
-        <p>Génération et impression d'étiquettes bilingues « Ouvrir la boîte » pour pièces unitaires ou par paquets.</p>
-      </div>
-      <span class="tile-cta">Ouvrir l'outil →</span>
-    </a>
+        <span class="action">Ouvrir l'outil →</span>
+      </a>
 
-    <!-- Tuile 2 : Retaille Boxmat -->
-    <a class="tile accent-yellow" href="retaille-boxmat.html">
-      <div>
-        <div class="tile-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
+      <a class="tile secondary" href="retaille-boxmat.html">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <span class="badge">Étiquettes 4 × 6 po</span>
+          <h2>Retaille Boxmat</h2>
+          <p>Impression d'étiquettes de dimensions et grille de suivi de consommation pour retailles.</p>
         </div>
-        <span class="tile-tag">Impression 4 × 6 po</span>
-        <h2>Retaille Boxmat</h2>
-        <p>Impression des étiquettes de dimensions et grille de suivi de consommation pour les retailles de carton.</p>
-      </div>
-      <span class="tile-cta">Ouvrir l'outil →</span>
-    </a>
+        <span class="action">Ouvrir l'outil →</span>
+      </a>
 
-    <!-- Tuile 3 : Formulaire OSD (SharePoint) -->
-    <a class="tile" href="https://dpdhl.sharepoint.com/:l:/t/SJSR-Valeur_Rajoute/JADRbsvoYu7_Q4TBGNYf7oagAZWcFETKgcLXLAvHLJw_65s?nav=MTU5Nzg0Y2ItNDUxMC00YzQ2LWI0NDYtMTdmMGE1YzNhZTQw" target="_blank" rel="noopener noreferrer">
-      <div>
-        <div class="tile-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
-          </svg>
+      <a class="tile" href="https://dpdhl.sharepoint.com/:l:/t/SJSR-Valeur_Rajoute/JADRbsvoYu7_Q4TBGNYf7oagAZWcFETKgcLXLAvHLJw_65s?nav=MTU5Nzg0Y2ItNDUxMC00YzQ2LWI0NDYtMTdmMGE1YzNhZTQw" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <span class="badge">SharePoint</span>
+          <h2>Formulaire OSD</h2>
+          <p>Accès direct au formulaire de déclaration OSD sur SharePoint.</p>
         </div>
-        <span class="tile-tag">SharePoint · Externe</span>
-        <h2>Formulaire OSD</h2>
-        <p>Déclaration et suivi des écarts de réception (Over, Short &amp; Damaged) sur la liste SharePoint SJSR.</p>
-      </div>
-      <span class="tile-cta">Ouvrir le formulaire ↗</span>
-    </a>
-  </section>
-</main>
+        <span class="action">Ouvrir le formulaire ↗</span>
+      </a>
+    </section>
+  </main>
 </body>
 </html>
