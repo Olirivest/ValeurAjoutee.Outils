@@ -179,7 +179,7 @@ dialog.install-modal {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 0;
-  width: min(520px, calc(100vw - 32px));
+  width: min(540px, calc(100vw - 32px));
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
@@ -434,7 +434,7 @@ dialog.install-modal::backdrop {
           </div>
           <span class="badge">Dossier · install/</span>
           <h2>Téléchargements &amp; Installation</h2>
-          <p>Gabarits BarTender, fichiers de configuration et utilitaires à installer sur les postes.</p>
+          <p>Liste automatique des fichiers du dossier install/ à déployer sur les postes.</p>
         </div>
         <span class="action">Voir les fichiers →</span>
       </button>
@@ -450,16 +450,8 @@ dialog.install-modal::backdrop {
       <button type="button" class="modal-close" id="close-install-btn" aria-label="Fermer">×</button>
     </div>
     <div class="modal-body">
-      <p class="modal-desc">Sélectionnez un fichier ci-dessous pour le télécharger sur ce poste :</p>
-      <ul class="file-list" id="install-list">
-        <li class="file-item">
-          <div class="file-info">
-            <span class="file-name">Label Autobag (Ver 26-12-07)</span>
-            <span class="file-meta">install/Label_Autobag-Ver26-12-07.btw</span>
-          </div>
-          <a class="btn-dl" href="install/Label_Autobag-Ver26-12-07.btw" download>Télécharger</a>
-        </li>
-      </ul>
+      <p class="modal-desc">Les fichiers déposés dans <strong>install/</strong> apparaissent automatiquement ci-dessous :</p>
+      <ul class="file-list" id="install-list"></ul>
     </div>
   </dialog>
 
@@ -467,8 +459,78 @@ dialog.install-modal::backdrop {
     const modal = document.getElementById('install-modal');
     const openBtn = document.getElementById('open-install-btn');
     const closeBtn = document.getElementById('close-install-btn');
+    const listEl = document.getElementById('install-list');
 
-    openBtn.addEventListener('click', () => modal.showModal());
+    // Ajustez OWNER, REPO et BRANCH selon votre dépôt GitHub et la branche publiée
+    const OWNER = 'olirivest';
+    const REPO = 'ValeurAjoutee.Outils';
+    const BRANCH = 'main';
+    const FOLDER = 'install';
+
+    function renderFiles(files) {
+      if (!Array.isArray(files) || files.length === 0) {
+        listEl.innerHTML = '<li class="file-item"><div class="file-info"><span class="file-name">Aucun fichier trouvé dans ' + FOLDER + '/</span></div></li>';
+        return;
+      }
+
+      listEl.innerHTML = files.map(file => {
+        const name = file.name;
+        const href = file.download_url || `${FOLDER}/${encodeURIComponent(name)}`;
+        const sizeKb = file.size ? `${Math.max(1, Math.round(file.size / 1024))} Ko` : '';
+        const meta = [file.path || `${FOLDER}/${name}`, sizeKb].filter(Boolean).join(' · ');
+        return `
+          <li class="file-item">
+            <div class="file-info">
+              <span class="file-name">${name}</span>
+              <span class="file-meta">${meta}</span>
+            </div>
+            <a class="btn-dl" href="${href}" download="${name}">Télécharger</a>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function loadInstallFiles() {
+      listEl.innerHTML = '<li class="file-item"><div class="file-info"><span class="file-name">Chargement de la liste...</span></div></li>';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const files = data.filter(item => item.type === 'file' && item.name !== 'fichiers.json');
+        renderFiles(files);
+      } catch (apiErr) {
+        // Repli optionnel si l'API GitHub est limitée ou indisponible : lit install/fichiers.json si présent
+        try {
+          const fallbackRes = await fetch(`${FOLDER}/fichiers.json`, { cache: 'no-store' });
+          if (!fallbackRes.ok) throw new Error('Pas de fichiers.json');
+          const fallbackList = await fallbackRes.json();
+          const normalized = fallbackList.map(entry =>
+            typeof entry === 'string'
+              ? { name: entry, path: `${FOLDER}/${entry}`, download_url: `${FOLDER}/${entry}` }
+              : entry
+          );
+          renderFiles(normalized);
+        } catch (fbErr) {
+          listEl.innerHTML = `
+            <li class="file-item">
+              <div class="file-info">
+                <span class="file-name">Impossible de récupérer la liste du dossier ${FOLDER}/</span>
+                <span class="file-meta">Vérifiez le dépôt/branche (${OWNER}/${REPO} @ ${BRANCH}) ou la limite de l'API GitHub.</span>
+              </div>
+            </li>
+          `;
+        }
+      }
+    }
+
+    openBtn.addEventListener('click', () => {
+      modal.showModal();
+      loadInstallFiles();
+    });
+
     closeBtn.addEventListener('click', () => modal.close());
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.close();
@@ -476,3 +538,6 @@ dialog.install-modal::backdrop {
   </script>
 </body>
 </html>
+```[cite: 5, 6]
+
+Vérifiez simplement que les constantes `OWNER`, `REPO` et `BRANCH` en haut du `<script>` correspondent bien à l'URL exacte de votre dépôt et à la branche utilisée par GitHub Pages (`main` ou `temp`)[cite: 5].
